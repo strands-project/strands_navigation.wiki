@@ -4,9 +4,19 @@ Topological maps are stored in the `topological_maps` collection in the `message
 
 To run queries in robomongo connect to the `mongodb_store` database (usually running on port 62345), and then open a shell in the `message_store` database by right clicking on it.
 
+# Searching for Tags
+
+```
+db.getCollection('topological_maps').find(
+    {pointset:'aaf_predep', '_meta.tag':'no_go'}
+)
+```
+
 # Changing Actions of Edges
 
-This will find all entries of pointset `aaf_predep` where the action is defined as `move_base`. Then it will set _the first_ matching entry in the `edges` array to `human_aware_navigation`. Note that this always only replaces the _first_ matching value in the array, hence this needs to be executed repeatedly until no more changes occur.
+This will find all entries of pointset `aaf_predep` where the action is defined as `move_base`. Then it will set _the first_ matching entry in the `edges` array to `human_aware_navigation`. 
+
+Note that this always only replaces the _first_ matching value in the array, hence this needs to be executed repeatedly until no more changes occur.
 
 ```
 db.topological_maps.update(
@@ -15,3 +25,4 @@ db.topological_maps.update(
     {multi:true}
 )
 ```
+
