@@ -1,4 +1,4 @@
-Topological maps are stored in the `topological_maps` collection in the `message_store` database. Using [Robomongo](http://robomongo.org/) (or the `mongodb` tool) one can easily run mongodb queries and updates to inspect or modify the topological maps.
+Topological maps are stored in the `topological_maps` collection in the `message_store` database. Using [Robomongo](http://robomongo.org/) (or the `mongodb` tool) one can easily run mongodb queries and updates to inspect or modify the topological maps. See http://docs.mongodb.org/manual/reference/method/db.collection.update/#db.collection.update for more information about ´update´.
 
 # Robomongo
 
@@ -16,7 +16,7 @@ db.getCollection('topological_maps').find(
 
 This will find all entries of pointset `aaf_predep` where the action is defined as `move_base`. Then it will set _the first_ matching entry in the `edges` array to `human_aware_navigation`. 
 
-Note that this always only replaces the _first_ matching value in the array, hence this needs to be executed repeatedly until no more changes occur.
+Note that this always only replaces the _first_ matching value in the array, hence this needs to be executed repeatedly until no more changes occur. Mongodb unfortunately doesn't all yet to change all at once (see https://jira.mongodb.org/browse/SERVER-1243)
 
 ```
 db.topological_maps.update(
