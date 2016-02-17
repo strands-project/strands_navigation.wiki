@@ -138,7 +138,11 @@ the topological map can also be defined in yaml format, this is used to export a
     xy_goal_tolerance: 0.3
     yaw_goal_tolerance: 0.1
 ```
-All the fields correspond to the definitions presented before, please note that each node has a "meta" field, this meta information *MUST* have the three fields shown in the map, however any other meta information can be added as long as it is included in a valid YAML way for example:
+All the fields correspond to the definitions presented before, please note that each node has a "meta" field.
+
+### Node Meta information
+
+Each node is stored in the datacentre with additional meta information, in the YAML version of a topological map this meta information *MUST* be included with at lest the three fields shown in the map, however any other meta information can be added as long as it is included in a valid YAML format for example:
 
 ```YAML
 - meta:
